@@ -230,3 +230,7 @@ footer { text-align: center; color: var(--muted); font-size: 13.5px; padding-top
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Linked publication titles */
+.title-link { color: inherit; text-decoration: none; border-bottom: 2px dotted var(--choc); }
+.title-link:hover { color: var(--choc); border-bottom-style: solid; }

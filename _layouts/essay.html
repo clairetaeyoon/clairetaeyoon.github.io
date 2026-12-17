@@ -41,14 +41,14 @@
     <div class="tabs">
       <a href="/#about">About</a>
       <a href="/#research">Research</a>
-      <a href="/#writing" aria-current="page">Writing</a>
+      <a href="/#essays" aria-current="page">Essays</a>
       <a href="/#cv">CV</a>
     </div>
   </nav>
 
   <main>
     <article class="essay">
-      <a class="back" href="/#writing">All writing</a>
+      <a class="back" href="/#essays">All essays</a>
       <h1>{{ page.title }}</h1>
       {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
       <div class="essay-meta">
@@ -61,7 +61,7 @@
       <div class="body">
 {{ content }}
       </div>
-      <nav class="pager" id="pager" aria-label="More writing"></nav>
+      <nav class="pager" id="pager" aria-label="More essays"></nav>
     </article>
   </main>
 

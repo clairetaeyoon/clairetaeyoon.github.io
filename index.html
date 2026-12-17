@@ -51,7 +51,7 @@
     <div class="tabs">
       <a href="#about" data-view="about">About</a>
       <a href="#research" data-view="research">Research</a>
-      <a href="#writing" data-view="writing">Writing</a>
+      <a href="#essays" data-view="writing">Essays</a>
       <a href="#cv" data-view="cv">CV</a>
     </div>
   </nav>
@@ -94,7 +94,7 @@
           <div class="entry">
             <div class="when">2026</div>
             <div>
-              <p class="title">The Effects of User–Chatbot Honorific and Non-Honorific Speech Combinations on Chatbot Evaluation in Korean-Language AI Chatbot Interactions</p>
+              <p class="title"><a class="title-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=CM1ev-sAAAAJ&amp;citation_for_view=CM1ev-sAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">The Effects of User–Chatbot Honorific and Non-Honorific Speech Combinations on Chatbot Evaluation in Korean-Language AI Chatbot Interactions</a></p>
               <p class="meta"><b>Claire Taeyoon Kim</b>, Soyun Jeon, and Hajin Lim. <i>Journal of the HCI Society of Korea</i>, 21(3), 101–111.</p>
             </div>
           </div>
@@ -126,17 +126,24 @@
         <section>
           <h2>Funded research projects</h2>
           <div class="entry">
-            <div class="when">2026–</div>
+            <div class="when">2026</div>
             <div><p class="title">Research Security in International Scientific Collaboration</p></div>
           </div>
           <div class="entry">
-            <div class="when">2026–</div>
+            <div class="when">2026</div>
             <div><p class="title">Future Cybersecurity Technologies</p></div>
           </div>
         </section>
 
         <section>
           <h2>Conferences</h2>
+          <div class="entry">
+            <div class="when">Jul 2027</div>
+            <div>
+              <p class="title">Shifting Policy Frames of Algorithmic Pricing: A Network Analysis of U.S. State Bills</p>
+              <p class="meta">XXI World Congress of Sociology, Gwangju</p>
+            </div>
+          </div>
           <div class="entry">
             <div class="when">Nov 2026</div>
             <div>
@@ -156,7 +163,7 @@
     </section>
 
     <!-- ================= WRITING ================= -->
-    <section class="view" id="view-writing" aria-label="Writing">
+    <section class="view" id="view-writing" aria-label="Essays">
       <div class="panel" tabindex="0" id="writing-panel"></div>
     </section>
 
@@ -231,10 +238,10 @@
   function renderWritingList() {
     if (!POSTS.length) {
       wp.style.display = "flex";
-      wp.innerHTML = '<div class="empty"><h2>Writing</h2><p>Essays and notes will appear here soon.</p></div>';
+      wp.innerHTML = '<div class="empty"><h2>Essays</h2><p>Essays will appear here soon.</p></div>';
       return;
     }
-    wp.innerHTML = '<h2>Writing</h2><ul class="posts">' + POSTS.map(p =>
+    wp.innerHTML = '<h2>Essays</h2><ul class="posts">' + POSTS.map(p =>
       '<li><a href="' + postHref(p) + '"' + (p.file ? ' target="_blank" rel="noopener"' : '') + '><span class="when">' + esc(p.year) + '</span><span><span class="title">' + esc(p.title) + '</span>' +
       (p.subtitle ? '<span class="meta">' + esc(p.subtitle) + '</span>' : '') +
       (p.excerpt ? '<span class="excerpt">' + esc(p.excerpt) + '</span>' : '') + '</span></a></li>'
@@ -245,8 +252,9 @@
   // Tab switching with the URL hash, so back/forward and shared links work
   const views = ["about", "research", "writing", "cv"];
   function show() {
-    const [first, sub] = location.hash.slice(1).split("/");
-    if (first === "writing" && sub) { location.replace("/writing/" + sub + "/"); return; }  // old essay links
+    let [first, sub] = location.hash.slice(1).split("/");
+    if (first === "essays") first = "writing";  // the Essays tab lives at #essays
+    if (first === "writing" && sub && sub !== "") { location.replace("/writing/" + sub + "/"); return; }  // old essay links
     const id = views.includes(first) ? first : "about";
     views.forEach(v => document.getElementById("view-" + v).classList.toggle("active", v === id));
     document.querySelectorAll(".tabs a").forEach(a => {
@@ -254,7 +262,7 @@
       else a.removeAttribute("aria-current");
     });
     if (id === "cv" && !cvEmbed.src) cvEmbed.src = cvSrc;
-    document.title = id === "about" ? "Claire Taeyoon Kim" : ({ research: "Research", writing: "Writing", cv: "CV" })[id] + " | Claire Taeyoon Kim";
+    document.title = id === "about" ? "Claire Taeyoon Kim" : ({ research: "Research", writing: "Essays", cv: "CV" })[id] + " | Claire Taeyoon Kim";
   }
   window.addEventListener("hashchange", () => { show(); window.scrollTo(0, 0); });
   show();
